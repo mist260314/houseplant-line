@@ -16,11 +16,14 @@ interface EntryRules {
 // to read in one breath, long enough for the twist to land.
 const RULES: EntryRules = { maxChars: 140, maxWords: 25 };
 
-// The line. It is not begging for water — that ship has sailed.
-// The last leaf has been held up out of habit, and the plant is
-// finally calling it what it is: notice served.
+// Finals rewrite. Rounds 1-2 put the resignation-letter line in
+// the bottom zone — too literary, no concrete household detail.
+// Five new angles were drafted (overwatering, the cat, faking
+// death for attention, the dark corner, surviving vacations);
+// the cat line won: two concrete humiliations, then the plant
+// taking the blame for looking dead. That is the punchline.
 const line =
-  "I've held this last leaf up for you all month — consider it my two weeks' notice.";
+  "The cat uses me as a litter box, you use me as decor, and somehow I'm the one who looks dead.";
 
 function measure(text: string): { chars: number; words: number } {
   return {
@@ -44,14 +47,14 @@ function enforceRules(text: string, rules: EntryRules): void {
 // this plant is done asking questions.
 const entry = line.trim().replace(/\s+/g, " ");
 enforceRules(entry, RULES);
-if (!entry.startsWith("I've ")) {
+if (!entry.includes("I'm the one")) {
   throw new Error("the plant speaks for itself, in first person");
 }
 if (!entry.endsWith(".")) throw new Error("entry must end with a full stop");
-// The twist is the whole entry: a concrete last leaf, held up too
-// long, reclassified as a resignation notice. If either half of
-// that image ever goes missing, refuse to write anything at all.
-for (const marker of ["last leaf", "two weeks' notice"]) {
+// The twist is the whole entry: cat, owner, then the plant
+// blamed for the corpse look. If any beat goes missing,
+// refuse to write anything at all.
+for (const marker of ["litter box", "decor", "looks dead"]) {
   if (!entry.includes(marker)) {
     throw new Error(`entry lost its twist: missing "${marker}"`);
   }
@@ -65,4 +68,4 @@ mkdirSync(dir, { recursive: true });
 writeFileSync(join(dir, "entry.txt"), entry + "\n", "utf8");
 
 const stats = measure(entry);
-console.log(`leaf lowered: ${stats.chars} chars, ${stats.words} words`);
+console.log(`pot surrendered: ${stats.chars} chars, ${stats.words} words`);
